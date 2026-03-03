@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a0f; --surface: #12121a; --border: #1e1e2e;
+  --accent: #f0e040; --accent2: #40e0c0; --accent3: #e040a0;
+  --text: #e8e8f0; --muted: #666680; --green: #40e060; --red: #e06040;
+}
+body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(240,224,64,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(240,224,64,0.025) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+
+/* ROADMAP */
+#roadmap-view { max-width: 860px; margin: 0 auto; padding: 60px 20px; position: relative; z-index: 1; }
+header { margin-bottom: 56px; animation: fadeDown 0.7s ease both; }
+.eyebrow { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.3em; color: var(--accent); text-transform: uppercase; margin-bottom: 16px; }
+h1 { font-size: clamp(44px, 8vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -2px; }
+h1 span { color: var(--accent); display: block; }
+.subtitle { margin-top: 18px; color: var(--muted); font-size: 15px; max-width: 440px; line-height: 1.6; }
+.here-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(240,224,64,0.1); border: 1px solid var(--accent); border-radius: 100px; padding: 8px 16px; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent); margin-top: 24px; }
+.here-badge::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 1.5s ease infinite; }
+.timeline { position: relative; }
+.timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3), transparent); opacity: 0.35; }
+.stage { display: grid; grid-template-columns: 40px 1fr; gap: 24px; margin-bottom: 10px; animation: fadeUp 0.6s ease both; }
+.stage:nth-child(1){animation-delay:.1s}.stage:nth-child(2){animation-delay:.2s}.stage:nth-child(3){animation-delay:.3s}.stage:nth-child(4){animation-delay:.4s}.stage:nth-child(5){animation-delay:.5s}.stage:nth-child(6){animation-delay:.6s}
+.stage-dot { display: flex; align-items: flex-start; justify-content: center; padding-top: 26px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); background: var(--bg); flex-shrink: 0; }
+.stage.current .dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(240,224,64,0.2); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; transition: border-color 0.25s, transform 0.25s; cursor: pointer; margin-bottom: 10px; position: relative; }
+.card::after { content: 'open \2192'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); opacity: 0; transition: opacity 0.2s; }
+.card:hover { border-color: rgba(240,224,64,0.4); transform: translateX(6px); }
+.card:hover::after { opacity: 1; }
+.stage.current .card { border-color: var(--accent); background: rgba(240,224,64,0.04); }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.stage-label { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; background: rgba(255,255,255,0.05); color: var(--muted); }
+.stage.current .stage-label { background: rgba(240,224,64,0.15); color: var(--accent); }
+.time-est { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); }
+.card h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+.card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.topics { display: flex; flex-wrap: wrap; gap: 5px; }
+.topic { font-family: 'Space Mono', monospace; font-size: 10px; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); }
+.project-tag { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 12px; color: var(--accent3); font-weight: 700; }
+.project-tag::before { content: '\25B6'; font-size: 9px; }
+.tip { margin-top: 52px; padding: 22px 26px; border: 1px dashed rgba(255,255,255,0.08); border-radius: 12px; display: flex; gap: 16px; animation: fadeUp 0.6s 0.7s ease both; }
+.tip-icon { font-size: 22px; flex-shrink: 0; }
+.tip p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.tip strong { color: var(--text); }
+
+/* IDE */
+#ide-view { display: none; height: 100vh; flex-direction: column; position: relative; z-index: 1; }
+#ide-view.active { display: flex; }
+.ide-topbar { display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.back-btn { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 11px; padding: 6px 14px; cursor: pointer; transition: all 0.2s; }
+.back-btn:hover { border-color: var(--accent); color: var(--accent); }
+.ide-stage-title { font-size: 14px; font-weight: 700; }
+.ide-stage-badge { font-family: 'Space Mono', monospace; font-size: 10px; padding: 3px 10px; border-radius: 100px; background: rgba(240,224,64,0.12); color: var(--accent); }
+.lesson-nav { display: flex; gap: 5px; margin-left: auto; align-items: center; }
+.ldot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+.ldot.active { background: var(--accent); }
+.ldot.done { background: var(--accent2); }
+
+.ide-body { display: grid; grid-template-columns: 310px 1fr; flex: 1; overflow: hidden; }
+
+/* LEFT PANEL */
+.lesson-panel { background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+.lesson-header { padding: 16px 18px 14px; flex-shrink: 0; border-bottom: 1px solid var(--border); }
+.lesson-num { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.2em; margin-bottom: 3px; }
+.lesson-title-el { font-size: 16px; font-weight: 700; }
+.lesson-content { flex: 1; overflow-y: auto; padding: 14px 18px 18px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.ls { margin-bottom: 16px; }
+.ls h4 { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 7px; font-family: 'Space Mono', monospace; }
+.ls p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.ls p strong { color: var(--text); }
+.ls p code { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent2); background: rgba(64,224,192,0.08); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+.explain-block { font-family: 'Space Mono', monospace; font-size: 11px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--accent2); line-height: 1.7; white-space: pre; overflow-x: auto; margin-top: 4px; }
+.cmd-row { margin-bottom: 9px; }
+.cmd-code { font-family: 'Space Mono', monospace; font-size: 11px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; color: var(--accent2); display: block; margin-bottom: 2px; }
+.cmd-desc { font-size: 11px; color: var(--muted); padding-left: 2px; }
+
+/* Challenge box */
+.cbox { background: rgba(224,64,160,0.06); border: 1px solid rgba(224,64,160,0.22); border-radius: 8px; padding: 14px; margin-top: 14px; }
+.cbox-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--accent3); letter-spacing: 0.2em; margin-bottom: 6px; }
+.cbox-text { font-size: 13px; color: var(--text); line-height: 1.6; }
+.hint-btn { display: block; margin-top: 10px; background: none; border: 1px dashed rgba(224,64,160,0.3); border-radius: 6px; color: var(--accent3); font-family: 'Space Mono', monospace; font-size: 11px; padding: 7px 12px; cursor: pointer; width: 100%; text-align: left; transition: background 0.2s; }
+.hint-btn:hover { background: rgba(224,64,160,0.07); }
+.hint-content { display: none; margin-top: 8px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; white-space: pre-wrap; font-family: 'Space Mono', monospace; }
+.hint-content.open { display: block; }
+
+.lesson-footer { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; gap: 8px; flex-shrink: 0; }
+.nav-btn { flex: 1; padding: 9px; border-radius: 8px; font-family: 'Space Mono', monospace; font-size: 11px; cursor: pointer; border: 1px solid var(--border); background: none; color: var(--muted); transition: all 0.2s; }
+.nav-btn:hover:not(:disabled) { border-color: var(--muted); color: var(--text); }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+.nav-btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+.nav-btn.primary:hover { background: #ffe000; }
+
+/* RIGHT EDITOR */
+.editor-panel { display: flex; flex-direction: column; background: var(--bg); overflow: hidden; }
+.editor-tabs { display: flex; align-items: center; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 16px; flex-shrink: 0; }
+.etab { font-family: 'Space Mono', monospace; font-size: 11px; padding: 11px 14px; color: var(--muted); border-bottom: 2px solid transparent; }
+.etab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.etab-info { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); }
+.skulpt-note { padding: 5px 16px; background: rgba(64,224,192,0.04); border-bottom: 1px solid rgba(64,224,192,0.1); font-family: 'Space Mono', monospace; font-size: 10px; color: var(--accent2); flex-shrink: 0; }
+.editor-wrap { display: flex; flex: 1; overflow: hidden; }
+.line-nums { padding: 14px 0; background: var(--bg); border-right: 1px solid var(--border); font-family: 'Space Mono', monospace; font-size: 13px; color: var(--muted); min-width: 44px; overflow: hidden; user-select: none; flex-shrink: 0; text-align: right; }
+.line-nums span { display: block; padding: 0 10px; line-height: 22px; }
+#code-editor { flex: 1; background: var(--bg); color: var(--text); font-family: 'Space Mono', monospace; font-size: 13px; line-height: 22px; border: none; outline: none; resize: none; padding: 14px; white-space: pre; overflow-wrap: normal; overflow: auto; caret-color: var(--accent); }
+#code-editor::placeholder { color: var(--muted); opacity: 0.5; }
+
+.output-panel { height: 170px; border-top: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+.output-bar { display: flex; align-items: center; gap: 10px; padding: 7px 16px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.output-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.2em; }
+.run-btn { margin-left: auto; background: var(--accent); color: var(--bg); border: none; border-radius: 6px; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; padding: 6px 16px; cursor: pointer; }
+.run-btn:hover { background: #ffe000; }
+.clear-btn { background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); font-family: 'Space Mono', monospace; font-size: 11px; padding: 5px 12px; cursor: pointer; }
+.clear-btn:hover { border-color: var(--muted); color: var(--text); }
+#output-area { flex: 1; overflow-y: auto; padding: 8px 16px; font-family: 'Space Mono', monospace; font-size: 12px; line-height: 1.7; color: var(--green); background: var(--bg); white-space: pre-wrap; word-break: break-word; }
+.out-err { color: var(--red); }
+.out-info { color: var(--muted); font-style: italic; }
+
+@keyframes fadeDown { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:none} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+</style>
+</head>
+<body>
+
+<!-- ROADMAP -->
+<div id="roadmap-view">
+  <header>
+    <div class="eyebrow">Your Path</div>
+    <h1>Python<span>Roadmap.</span></h1>
+    <p class="subtitle">Click any stage to open the interactive lesson — write real Python, get hints only when you need them.</p>
+    <div class="here-badge">You are here &#8212; Stage 1</div>
+  </header>
+  <div class="timeline">
+    <div class="stage current"><div class="stage-dot"><div class="dot"></div></div><div>
+      <div class="card" data-stage="0">
+        <div class="card-header"><span class="stage-label">Stage 1 &middot; Current</span><span class="time-est">Now</span></div>
+        <h2>Python Foundations</h2>
+        <p>Variables, loops, functions, data types. Everything you need to start building real programs.</p>
+        <div class="topics"><span class="topic">variables</span><span class="topic">if/elif/else</span><span class="topic">for loops</span><span class="topic">functions</span><span class="topic">lists</span><span class="topic">dicts</span><span class="topic">f-strings</span></div>
+        <div class="project-tag">Project: Number guessing game &amp; CLI to-do list</div>
+      </div>
+    </div></div>
+    <div class="stage"><div class="stage-dot"><div class="dot"></div></div><div>
+      <div class="card" data-stage="1">
+        <div class="card-header"><span class="stage-label">Stage 2</span><span class="time-est">~4&#8211;6 weeks</span></div>
+        <h2>Intermediate Python</h2>
+        <p>OOP, file I/O, error handling &#8212; write code that is cleaner and more powerful.</p>
+        <div class="topics"><span class="topic">classes</span><span class="topic">file I/O</span><span class="topic">try/except</span><span class="topic">modules</span><span class="topic">comprehensions</span><span class="topic">lambda</span></div>
+        <div class="project-tag">Project: Contact book app with file saving</div>
+      </div>
+    </div></div>
+    <div class="stage"><div class="stage-dot"><div class="dot"></div></div><div>
+      <div class="card" data-stage="2">
+        <div class="card-header"><span class="stage-label">Stage 3</span><span class="time-est">~6&#8211;8 weeks</span></div>
+        <h2>Libraries &amp; The Ecosystem</h2>
+        <p>Python's superpower is its libraries. Learn to use them to build real things fast.</p>
+        <div class="topics"><span class="topic">pip</span><span class="topic">requests</span><span class="topic">json</span><span class="topic">pandas</span><span class="topic">matplotlib</span><span class="topic">pathlib</span></div>
+        <div class="project-tag">Project: Weather dashboard from a real API</div>
+      </div>
+    </div></div>
+    <div class="stage"><div class="stage-dot"><div class="dot"></div></div><div>
+      <div class="card" data-stage="3">
+        <div class="card-header"><span class="stage-label">Stage 4</span><span class="time-est">~8&#8211;12 weeks</span></div>
+        <h2>Choose Your Specialization</h2>
+        <p>Pick a lane that excites you. All paths lead to real Python skills.</p>
+        <div class="topics"><span class="topic">&#127760; Web</span><span class="topic">&#129302; ML</span><span class="topic">&#128300; Data</span><span class="topic">&#9881;&#65039; Automation</span><span class="topic">&#127918; Games</span></div>
+        <div class="project-tag">Project: Build something real in your chosen lane</div>
+      </div>
+    </div></div>
+    <div class="stage"><div class="stage-dot"><div class="dot"></div></div><div>
+      <div class="card" data-stage="4">
+        <div class="card-header"><span class="stage-label">Stage 5</span><span class="time-est">Ongoing</span></div>
+        <h2>Best Practices &amp; Tooling</h2>
+        <p>Write code that other people &#8212; and future you &#8212; can actually read and maintain.</p>
+        <div class="topics"><span class="topic">Git</span><span class="topic">type hints</span><span class="topic">testing</span><span class="topic">debugging</span><span class="topic">docs</span></div>
+        <div class="project-tag">Project: Refactor old projects with tests &amp; types</div>
+      </div>
+    </div></div>
+    <div class="stage"><div class="stage-dot"><div class="dot"></div></div><div>
+      <div class="card" data-stage="5">
+        <div class="card-header"><span class="stage-label">Stage 6</span><span class="time-est">You're a dev now</span></div>
+        <h2>Real World Projects</h2>
+        <p>Stop following tutorials. Build things nobody told you to build.</p>
+        <div class="topics"><span class="topic">open source</span><span class="topic">cloud deploy</span><span class="topic">your own APIs</span><span class="topic">portfolio</span></div>
+        <div class="project-tag">Project: Whatever you actually care about solving</div>
+      </div>
+    </div></div>
+  </div>
+  <div class="tip"><div class="tip-icon">&#128161;</div><p><strong>One rule:</strong> Build something at every stage. The confusion you feel when building is the actual learning. Click any stage to open the interactive IDE.</p></div>
+</div>
+
+<!-- IDE -->
+<div id="ide-view">
+  <div class="ide-topbar">
+    <button class="back-btn" id="back-btn">&#8592; roadmap</button>
+    <span class="ide-stage-title" id="ide-title"></span>
+    <span class="ide-stage-badge" id="ide-badge"></span>
+    <div class="lesson-nav" id="lesson-nav"></div>
+  </div>
+  <div class="ide-body">
+    <div class="lesson-panel">
+      <div class="lesson-header">
+        <div class="lesson-num" id="lesson-num"></div>
+        <div class="lesson-title-el" id="lesson-title-el"></div>
+      </div>
+      <div class="lesson-content" id="lesson-content"></div>
+      <div class="lesson-footer">
+        <button class="nav-btn" id="prev-btn">&#8592; prev</button>
+        <button class="nav-btn primary" id="next-btn">next &#8594;</button>
+      </div>
+    </div>
+    <div class="editor-panel">
+      <div class="editor-tabs">
+        <div class="etab active">main.py</div>
+        <div class="etab-info">Python 3 &middot; Skulpt</div>
+      </div>
+      <div class="skulpt-note">&#9889; Runs in-browser &mdash; Ctrl+Enter to run &mdash; Tab for indent</div>
+      <div class="editor-wrap">
+        <div class="line-nums" id="line-nums"><span>1</span></div>
+        <textarea id="code-editor" spellcheck="false" placeholder="# Write your Python here..."></textarea>
+      </div>
+      <div class="output-panel">
+        <div class="output-bar">
+          <span class="output-label">OUTPUT</span>
+          <button class="clear-btn" id="clear-btn">clear</button>
+          <button class="run-btn" id="run-btn">&#9654; Run</button>
+        </div>
+        <div id="output-area"><span class="out-info">// Ctrl+Enter or click Run to execute your code</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON DATA as JSON — backticks and ${} in strings are NOT parsed as JS here -->
+<script type="application/json" id="lesson-data">[
+  {
+    "title": "Stage 1 — Foundations",
+    "lessons": [
+      {
+        "title": "Variables & Data Types",
+        "concept": "A <strong>variable</strong> is a named container that stores a value. Python figures out the type automatically — you never declare types manually.",
+        "explain": "Python has 4 main primitive types:\n\n  int    whole numbers     age = 17\n  float  decimals         pi = 3.14\n  str    text in quotes   name = \"Alex\"\n  bool   True or False    active = True\n\nUse print() to see values.\nUse type() to check what type something is.",
+        "commands": [
+          {"cmd": "name = \"Alex\"",     "desc": "Assign a string to a variable"},
+          {"cmd": "age = 17",           "desc": "Assign an integer"},
+          {"cmd": "height = 1.75",      "desc": "Assign a float"},
+          {"cmd": "print(name, age)",   "desc": "Print multiple values at once"},
+          {"cmd": "type(age)",          "desc": "Returns the type of a value"}
+        ],
+        "hint1": "You can print multiple things in one call: print(name, age, height)\nPython puts a space between them automatically.",
+        "hint2": "name = \"Alex\"\nage = 17\nheight = 1.75\nprint(name, \"is\", age, \"years old and\", height, \"m tall\")\nprint(type(name), type(age), type(height))",
+        "challenge": "Create variables for your name, age, and height in metres. Print all three on one line, then print the type of each one.",
+        "starter": "# Write your solution here\n# Goal: 3 variables (name, age, height), then print them\n\n"
+      },
+      {
+        "title": "If / Elif / Else",
+        "concept": "<strong>Conditionals</strong> let your program make decisions. Python runs the first block whose condition is <code>True</code>, and skips the rest.",
+        "explain": "if condition:\n    runs if condition is True\nelif other_condition:\n    runs if first was False but this is True\nelse:\n    runs if nothing above matched\n\nComparison operators:\n  ==  equal to\n  !=  not equal to\n  >   greater than\n  <   less than\n  >=  greater than or equal\n  <=  less than or equal\n\nCombine conditions:  and   or   not",
+        "commands": [
+          {"cmd": "if x > 10:",       "desc": "Run block if x is greater than 10"},
+          {"cmd": "elif x == 5:",     "desc": "Check second condition"},
+          {"cmd": "else:",            "desc": "Fallback if nothing matched"},
+          {"cmd": "x > 0 and x < 10","desc": "True only if both sides are True"},
+          {"cmd": "not x",           "desc": "Flips True to False and vice versa"}
+        ],
+        "hint1": "Indentation defines the block. Use exactly 4 spaces inside each if/elif/else. Python will error if it is wrong.",
+        "hint2": "number = -5\nif number > 0:\n    print(\"Positive\")\nelif number < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")",
+        "challenge": "Write a program using a variable called `number`. Print whether it is positive, negative, or zero. Test it by changing the value.",
+        "starter": "# Write your solution here\n# Create a variable called number and check if it's positive, negative, or zero\n\nnumber = 42  # change this to test different cases\n\n"
+      },
+      {
+        "title": "For Loops",
+        "concept": "A <strong>for loop</strong> repeats a block of code once for each item in a sequence. It is the most common loop pattern in Python.",
+        "explain": "for item in sequence:\n    do something\n\nrange() generates a sequence of numbers:\n  range(5)        -> 0 1 2 3 4\n  range(1, 6)     -> 1 2 3 4 5\n  range(1, 10, 2) -> 1 3 5 7 9\n\nrange(start, stop, step)\nStop is NOT included in the sequence.",
+        "commands": [
+          {"cmd": "for i in range(5):",        "desc": "Loop 5 times, i = 0,1,2,3,4"},
+          {"cmd": "for i in range(1, 6):",     "desc": "Loop with i = 1,2,3,4,5"},
+          {"cmd": "for item in my_list:",      "desc": "Loop over every item in a list"},
+          {"cmd": "break",                     "desc": "Exit the loop immediately"},
+          {"cmd": "continue",                  "desc": "Skip to the next iteration"}
+        ],
+        "hint1": "range(1, 11) gives you 1 through 10 — stop is exclusive.\nTo print 7x1=7, build the string inside the loop using str() or +",
+        "hint2": "for i in range(1, 11):\n    result = 7 * i\n    print(\"7 x \" + str(i) + \" = \" + str(result))",
+        "challenge": "Print the 7 times table from 7x1 to 7x10 using a for loop. Each line should look like:  7 x 1 = 7",
+        "starter": "# Write your solution here\n# Use a for loop and range() to print the 7 times table\n\n"
+      },
+      {
+        "title": "Functions",
+        "concept": "A <strong>function</strong> is a named, reusable block of code. You define it once with <code>def</code>, then call it by name whenever you need it.",
+        "explain": "def function_name(parameter1, parameter2):\n    # code runs here\n    return result\n\nKey points:\n  - Parameters are the inputs (in the parentheses)\n  - return sends a value back to the caller\n  - A function without return gives back None\n  - Call it: result = function_name(value1, value2)",
+        "commands": [
+          {"cmd": "def greet(name):",       "desc": "Define a function named greet"},
+          {"cmd": "return value",           "desc": "Send a value back to the caller"},
+          {"cmd": "greet(\"Alex\")",        "desc": "Call the function"},
+          {"cmd": "def add(a, b=0):",       "desc": "b has a default value of 0"},
+          {"cmd": "result = add(3, 4)",     "desc": "Store the returned value"}
+        ],
+        "hint1": "The modulo operator % gives the remainder of division.\n4 % 2 == 0  means 4 is even\n5 % 2 == 1  means 5 is odd\nSo: return n % 2 == 0",
+        "hint2": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(4))   # True\nprint(is_even(7))   # False\nprint(is_even(0))   # True",
+        "challenge": "Write a function called `is_even(n)` that returns True if n is even, False if odd. Call it with at least 4 different numbers and print each result.",
+        "starter": "# Write your solution here\n# Define is_even(n) and test it\n\n"
+      },
+      {
+        "title": "Lists",
+        "concept": "A <strong>list</strong> stores an ordered collection of items. You can put anything in a list and change it after creation.",
+        "explain": "fruits = [\"apple\", \"banana\", \"cherry\"]\n\nIndexing (starts at 0):\n  fruits[0]    -> \"apple\"   (first)\n  fruits[-1]   -> \"cherry\"  (last)\n  fruits[0:2]  -> [\"apple\", \"banana\"]\n\nLists are mutable — you can add, remove, sort:\n  list.append(x)   add to end\n  list.remove(x)   remove first match\n  list.sort()      sort in place\n  len(list)        number of items",
+        "commands": [
+          {"cmd": "fruits[0]",         "desc": "Access first item (index 0)"},
+          {"cmd": "fruits[-1]",        "desc": "Access last item"},
+          {"cmd": "fruits[1:3]",       "desc": "Slice: items at index 1 and 2"},
+          {"cmd": "fruits.append(x)",  "desc": "Add item to the end"},
+          {"cmd": "len(fruits)",       "desc": "Number of items in the list"}
+        ],
+        "hint1": "Loop through the list to find min/max without using built-ins:\n  highest = numbers[0]\n  for n in numbers:\n      if n > highest:\n          highest = n",
+        "hint2": "numbers = [12, 5, 99, 3, 47]\ntotal = 0\nhighest = numbers[0]\nlowest = numbers[0]\nfor n in numbers:\n    total += n\n    if n > highest: highest = n\n    if n < lowest:  lowest = n\nprint(total, highest, lowest)",
+        "challenge": "Create a list of 5 numbers. Using a loop (no min/max/sum built-ins), find and print the total sum, the highest value, and the lowest value.",
+        "starter": "# Write your solution here\n# Create a list of 5 numbers, then find sum, max, min using a loop\n\nnumbers = [12, 5, 99, 3, 47]  # you can change these\n\n"
+      },
+      {
+        "title": "Dictionaries",
+        "concept": "A <strong>dictionary</strong> maps keys to values. Instead of a numbered index, you look things up by name — like a real dictionary.",
+        "explain": "person = {\"name\": \"Alex\", \"age\": 17}\n\nAccess values:\n  person[\"name\"]         crashes if key missing\n  person.get(\"name\")     returns None if missing\n  person.get(\"x\", \"?\")   returns \"?\" if missing\n\nModify:\n  person[\"age\"] = 18     add or update\n  del person[\"age\"]      remove a key\n\nLoop:\n  for key, value in person.items():",
+        "commands": [
+          {"cmd": "d[\"key\"]",              "desc": "Access value — KeyError if missing"},
+          {"cmd": "d.get(\"key\")",          "desc": "Safe access — returns None if missing"},
+          {"cmd": "d[\"key\"] = val",        "desc": "Add or update a value"},
+          {"cmd": "\"key\" in d",           "desc": "Check if a key exists"},
+          {"cmd": "for k, v in d.items():", "desc": "Loop over all key-value pairs"}
+        ],
+        "hint1": "Create the dict first:\n  capitals = {\"France\": \"Paris\", ...}\nThen loop with items():\n  for country, capital in capitals.items():\n      print(\"The capital of\", country, \"is\", capital)",
+        "hint2": "capitals = {\n    \"France\": \"Paris\",\n    \"Japan\": \"Tokyo\",\n    \"Brazil\": \"Brasilia\"\n}\nfor country, capital in capitals.items():\n    print(\"The capital of\", country, \"is\", capital)",
+        "challenge": "Create a dictionary of 3 countries and their capitals. Loop over it and print each one as:  The capital of X is Y",
+        "starter": "# Write your solution here\n# Create a countries-to-capitals dict, then loop and print each\n\n"
+      }
+    ]
+  },
+  {
+    "title": "Stage 2 — Intermediate",
+    "lessons": [
+      {
+        "title": "Classes & OOP",
+        "concept": "<strong>Object-Oriented Programming</strong> bundles related data and functions into a <strong>class</strong> — a reusable blueprint for creating objects.",
+        "explain": "class Dog:\n    def __init__(self, name, breed):\n        self.name = name\n        self.breed = breed\n    def bark(self):\n        return self.name + \" says Woof!\"\n\nmy_dog = Dog(\"Rex\", \"Labrador\")\nprint(my_dog.bark())\n\n- __init__ runs when you create an object\n- self refers to the specific object\n- Attributes: self.name, self.breed\n- Methods: functions defined inside the class",
+        "commands": [
+          {"cmd": "class BankAccount:",       "desc": "Define a class"},
+          {"cmd": "def __init__(self):",      "desc": "Constructor — called on creation"},
+          {"cmd": "self.balance = 0",         "desc": "Set an instance attribute"},
+          {"cmd": "acc = BankAccount()",      "desc": "Create an instance"},
+          {"cmd": "acc.deposit(100)",         "desc": "Call a method on the instance"}
+        ],
+        "hint1": "Start with __init__ setting self.balance = 0.\ndeposit adds to balance.\nwithdraw checks: if amount > self.balance, print an error.\nOtherwise subtract it.",
+        "hint2": "class BankAccount:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        self.balance += amount\n    def withdraw(self, amount):\n        if amount > self.balance:\n            print(\"Insufficient funds\")\n        else:\n            self.balance -= amount",
+        "challenge": "Build a BankAccount class with a balance starting at 0, a deposit(amount) method, and a withdraw(amount) method that prevents going below zero.",
+        "starter": "# Write your solution here\n# Define a BankAccount class with deposit() and withdraw()\n\n"
+      },
+      {
+        "title": "Try / Except",
+        "concept": "<strong>Exceptions</strong> are errors that crash your program at runtime. <code>try/except</code> lets you catch them and handle them gracefully instead.",
+        "explain": "try:\n    risky_code()\nexcept ValueError as e:\n    print(\"Value error:\", e)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\nexcept Exception as e:\n    print(\"Something went wrong:\", e)\nfinally:\n    # always runs, even after an error\n    print(\"Done\")\n\nRaise your own: raise ValueError(\"bad input\")",
+        "commands": [
+          {"cmd": "try:",                      "desc": "Start the protected block"},
+          {"cmd": "except ValueError as e:",   "desc": "Catch a specific error type"},
+          {"cmd": "except Exception as e:",    "desc": "Catch any error"},
+          {"cmd": "finally:",                  "desc": "Always runs — use for cleanup"},
+          {"cmd": "raise ValueError(\"msg\")", "desc": "Throw your own error"}
+        ],
+        "hint1": "int(\"hello\") raises a ValueError.\nWrap the int() call in try/except ValueError.\nReturn the number on success, a message string on failure.",
+        "hint2": "def safe_int(value):\n    try:\n        return int(value)\n    except ValueError:\n        return \"Not a valid integer: \" + str(value)\n\nprint(safe_int(\"42\"))\nprint(safe_int(\"hello\"))",
+        "challenge": "Write a function `safe_int(value)` that converts a string to an integer. If it fails, return a helpful error message string instead of crashing.",
+        "starter": "# Write your solution here\n# Define safe_int(value) — convert to int, catch the error if it fails\n\n"
+      },
+      {
+        "title": "List Comprehensions",
+        "concept": "<strong>List comprehensions</strong> build a new list in a single line by applying an expression to every item in an iterable.",
+        "explain": "Long way:\n  squares = []\n  for i in range(10):\n      squares.append(i ** 2)\n\nComprehension (same result, one line):\n  squares = [i ** 2 for i in range(10)]\n\nWith a filter condition:\n  evens = [x for x in range(10) if x % 2 == 0]\n\nDict comprehension:\n  lengths = {w: len(w) for w in words}",
+        "commands": [
+          {"cmd": "[expr for x in list]",          "desc": "Apply expr to every item"},
+          {"cmd": "[expr for x in list if cond]",  "desc": "Only include where cond is True"},
+          {"cmd": "{k: v for k, v in items}",      "desc": "Build a dict with comprehension"},
+          {"cmd": "list(map(f, lst))",              "desc": "Apply function f to every item"}
+        ],
+        "hint1": "Odd numbers satisfy: n % 2 != 0\nSquare them with: n ** 2\nCombine: [n ** 2 for n in range(1, 21) if n % 2 != 0]",
+        "hint2": "odd_squares = [n**2 for n in range(1, 21) if n % 2 != 0]\nprint(odd_squares)",
+        "challenge": "Use a single list comprehension to build a list of the squares of all odd numbers from 1 to 20 (inclusive).",
+        "starter": "# Write your solution here\n# Use a list comprehension to get odd squares from 1 to 20\n\n"
+      },
+      {
+        "title": "Lambda Functions",
+        "concept": "A <strong>lambda</strong> is an anonymous function written in a single expression. Useful as an argument to sorted(), map(), or filter().",
+        "explain": "Normal function:\n  def square(x):\n      return x ** 2\n\nLambda equivalent:\n  square = lambda x: x ** 2\n\nMost useful inline:\n  sorted(people, key=lambda p: p[1])\n  list(map(lambda x: x*2, numbers))\n  list(filter(lambda x: x > 5, numbers))\n\nRule: lambda for simple one-liners, def for anything complex.",
+        "commands": [
+          {"cmd": "lambda x: x**2",                      "desc": "Returns x squared"},
+          {"cmd": "sorted(lst, key=lambda x: x[1])",     "desc": "Sort by second element"},
+          {"cmd": "list(map(lambda x: x*2, lst))",       "desc": "Double every item"},
+          {"cmd": "list(filter(lambda x: x>0, lst))",    "desc": "Keep only positive items"}
+        ],
+        "hint1": "Two steps:\n1. filter: keep words where len(w) > 4\n2. map: apply .upper() to each kept word\nOr do both in one comprehension.",
+        "hint2": "words = [\"hi\", \"banana\", \"cat\", \"elephant\", \"dog\"]\nlong_upper = list(map(lambda w: w.upper(),\n                 filter(lambda w: len(w) > 4, words)))\nprint(long_upper)",
+        "challenge": "Given words = [\"hi\", \"banana\", \"cat\", \"elephant\", \"dog\"], use filter and map with lambdas to get only words longer than 4 chars, uppercased.",
+        "starter": "# Write your solution here\nwords = [\"hi\", \"banana\", \"cat\", \"elephant\", \"dog\"]\n\n# Use filter() and map() with lambdas\n"
+      },
+      {
+        "title": "f-Strings",
+        "concept": "<strong>f-strings</strong> (formatted string literals) let you embed any Python expression directly inside a string. They are the modern, clean way to build text.",
+        "explain": "Prefix the string with f, put expressions in {}:\n\n  name = \"Alex\"\n  age = 17\n  print(f\"{name} is {age} years old\")\n\nFormat specifiers after a colon:\n  f\"{3.14159:.2f}\"    -> \"3.14\"  (2 decimal places)\n  f\"{42:05d}\"         -> \"00042\" (zero-padded)\n  f\"{name:>15}\"       -> right-align in 15 chars\n  f\"{name:<15}\"       -> left-align in 15 chars",
+        "commands": [
+          {"cmd": "f\"{name}\"",           "desc": "Embed a variable"},
+          {"cmd": "f\"{price:.2f}\"",      "desc": "Float to 2 decimal places"},
+          {"cmd": "f\"{name:<15}\"",       "desc": "Left-align in 15-char field"},
+          {"cmd": "f\"{num:>8}\"",         "desc": "Right-align in 8-char field"},
+          {"cmd": "f\"{len(name)} chars\"","desc": "Any expression works inside {}"}
+        ],
+        "hint1": "Format a row like:\n  f\"{name:<15} ${price:>7.2f}\"\nThe :< pads right, the :> pads left, .2f gives 2 decimal places.",
+        "hint2": "products = [\n    (\"Apple\", 0.99),\n    (\"Laptop\", 999.00),\n    (\"Headphones\", 49.95)\n]\nfor name, price in products:\n    print(f\"{name:<15} ${price:>8.2f}\")",
+        "challenge": "Format a table of 3 products with their prices. Left-align the name to 15 characters, right-align the price to 8 chars with 2 decimal places and a $ sign.",
+        "starter": "# Write your solution here\n# Format a neat product table using f-strings\n\nproducts = [\n    (\"Apple\", 0.99),\n    (\"Laptop\", 999.00),\n    (\"Headphones\", 49.95)\n]\n"
+      }
+    ]
+  },
+  {
+    "title": "Stage 3 — Libraries",
+    "lessons": [
+      {
+        "title": "Working with JSON",
+        "concept": "<strong>JSON</strong> is the standard format for exchanging data between programs and APIs. Python's <code>json</code> module converts between JSON strings and Python dicts.",
+        "explain": "import json\n\nPython -> JSON string:\n  json_str = json.dumps(my_dict)\n  json_str = json.dumps(my_dict, indent=2)  # pretty\n\nJSON string -> Python:\n  data = json.loads(json_str)\n\nType mapping:\n  JSON object   <->  Python dict\n  JSON array    <->  Python list\n  JSON string   <->  Python str\n  JSON number   <->  int or float\n  JSON true/false -> True/False",
+        "commands": [
+          {"cmd": "json.dumps(data)",          "desc": "Dict to JSON string"},
+          {"cmd": "json.loads(text)",          "desc": "JSON string to dict"},
+          {"cmd": "json.dumps(data, indent=2)","desc": "Pretty-printed JSON"},
+          {"cmd": "data.get(\"key\")",         "desc": "Safe access on parsed dict"}
+        ],
+        "hint1": "Build the dict first:\n  movie = {\"title\": \"...\", \"year\": ..., \"rating\": ..., \"genres\": [...]}\nThen json.dumps with indent=2 to print it.\nThen json.loads to parse it back and access [\"genres\"].",
+        "hint2": "import json\nmovie = {\"title\": \"Inception\", \"year\": 2010, \"rating\": 8.8, \"genres\": [\"Sci-Fi\", \"Thriller\"]}\njson_str = json.dumps(movie, indent=2)\nprint(json_str)\nparsed = json.loads(json_str)\nprint(parsed[\"genres\"])",
+        "challenge": "Create a dict for a movie with title, year, rating, and a genres list. Convert to JSON and print it formatted. Then parse it back and print just the genres.",
+        "starter": "import json\n\n# Write your solution here\n# 1. Create a movie dict\n# 2. Convert to JSON and print formatted\n# 3. Parse back and print genres\n\n"
+      },
+      {
+        "title": "requests & APIs",
+        "concept": "APIs let programs talk to each other over the internet. The <strong>requests</strong> library is the standard way to call APIs in Python.",
+        "explain": "import requests\n\nMake a GET request:\n  response = requests.get(url)\n  response = requests.get(url, params={\"q\": \"python\"})\n\nCheck and read the response:\n  response.status_code   # 200 = OK, 404 = not found\n  response.json()        # parse as Python dict\n  response.text          # raw text\n  response.raise_for_status()  # raise if error\n\nNote: requests won't run in-browser.\nWrite the code, test it in your terminal.",
+        "commands": [
+          {"cmd": "requests.get(url)",            "desc": "Make a GET request"},
+          {"cmd": "response.status_code",         "desc": "Check result: 200 is success"},
+          {"cmd": "response.json()",              "desc": "Parse JSON response to dict"},
+          {"cmd": "requests.get(url, params=p)",  "desc": "Add query parameters to URL"},
+          {"cmd": "response.raise_for_status()",  "desc": "Raise error if request failed"}
+        ],
+        "hint1": "GitHub's free API needs no key:\nhttps://api.github.com/users/octocat\n\nresponse = requests.get(url)\ndata = response.json()\nprint(data[\"name\"])\nprint(data[\"public_repos\"])",
+        "hint2": "import requests\nimport json\n\nurl = \"https://api.github.com/users/octocat\"\nresponse = requests.get(url)\nresponse.raise_for_status()\ndata = response.json()\nprint(\"Name:\", data[\"name\"])\nprint(\"Repos:\", data[\"public_repos\"])\nprint(\"Bio:\", data.get(\"bio\", \"none\"))",
+        "challenge": "Write code that fetches https://api.github.com/users/octocat and prints the name, number of public repos, and bio. (Run in your terminal, not here.)",
+        "starter": "import json\n\n# requests can't run in-browser.\n# Write the real code below as if it could, then copy it to your terminal.\n\n# Simulated API response for testing here:\nmock = '{\"login\": \"octocat\", \"name\": \"The Octocat\", \"public_repos\": 8, \"bio\": \"GitHub mascot\"}'\ndata = json.loads(mock)\n\n# Print name, public_repos, and bio from data:\n"
+      },
+      {
+        "title": "Built-in Tools",
+        "concept": "Python's built-ins like <code>zip</code>, <code>enumerate</code>, <code>any</code>, and <code>all</code> make working with collections much cleaner.",
+        "explain": "zip(a, b)       pair up two lists element by element\nenumerate(lst)  get (index, value) pairs\nany(iterable)   True if at least one element is truthy\nall(iterable)   True if every element is truthy\nsum(lst)        total of all numbers\nsorted(lst)     returns a new sorted list\n\nExamples:\n  for i, item in enumerate(fruits, start=1):\n      print(i, item)\n\n  for name, score in zip(names, scores):\n      print(name, score)",
+        "commands": [
+          {"cmd": "zip(list1, list2)",            "desc": "Pair elements from two lists"},
+          {"cmd": "enumerate(lst, start=1)",      "desc": "Get (index, value), index from 1"},
+          {"cmd": "any(x > 90 for x in scores)",  "desc": "True if any score is over 90"},
+          {"cmd": "all(x >= 60 for x in scores)", "desc": "True if all scores pass"},
+          {"cmd": "sorted(lst, key=lambda x: x)", "desc": "Sort by custom key"}
+        ],
+        "hint1": "Zip names and scores together.\nLoop through the pairs to find the one with max score.\nTrack the best name and best score as you go.",
+        "hint2": "names = [\"Alice\", \"Bob\", \"Charlie\", \"Diana\"]\nscores = [85, 92, 78, 96]\n\nbest_name = names[0]\nbest_score = scores[0]\nfor name, score in zip(names, scores):\n    if score > best_score:\n        best_score = score\n        best_name = name\nprint(best_name, \"won with\", best_score)",
+        "challenge": "Given names = [\"Alice\", \"Bob\", \"Charlie\", \"Diana\"] and scores = [85, 92, 78, 96], zip them and find + print the person with the highest score.",
+        "starter": "# Write your solution here\nnames = [\"Alice\", \"Bob\", \"Charlie\", \"Diana\"]\nscores = [85, 92, 78, 96]\n\n# Use zip() to pair them up, then find the highest scorer\n"
+      },
+      {
+        "title": "Generators",
+        "concept": "<strong>Generators</strong> produce values one at a time, on demand. They never build the whole list in memory — perfect for large or infinite sequences.",
+        "explain": "Use yield instead of return:\n\n  def countdown(n):\n      while n > 0:\n          yield n\n          n -= 1\n\n  for num in countdown(5):\n      print(num)   # 5 4 3 2 1\n\nGenerator expression (lazy list comp):\n  gen = (x**2 for x in range(1000000))\n  # Nothing computed yet!\n  print(next(gen))  # 0 — first value on demand\n\nList:  [x**2 for x in range(n)]  — computed now\nGen:   (x**2 for x in range(n))  — computed lazily",
+        "commands": [
+          {"cmd": "yield value",                    "desc": "Pause function and produce value"},
+          {"cmd": "next(gen)",                      "desc": "Get the next value"},
+          {"cmd": "for x in gen:",                  "desc": "Iterate all produced values"},
+          {"cmd": "(x**2 for x in range(10))",      "desc": "Generator expression"},
+          {"cmd": "list(gen)",                      "desc": "Force all values into a list"}
+        ],
+        "hint1": "Use a variable `current` starting at 1.\nWhile current * current <= n:\n    yield current * current\n    current += 1",
+        "hint2": "def squares_up_to(n):\n    current = 1\n    while current * current <= n:\n        yield current * current\n        current += 1\n\nfor s in squares_up_to(100):\n    print(s)",
+        "challenge": "Write a generator called `squares_up_to(n)` that yields square numbers (1, 4, 9, 16...) up to but not exceeding n. Test it with n=50.",
+        "starter": "# Write your solution here\n# Define squares_up_to(n) using yield\n\n"
+      }
+    ]
+  },
+  {
+    "title": "Stage 4 — Specialization",
+    "lessons": [
+      {
+        "title": "Choose Your Path",
+        "concept": "At Stage 4 you pick a <strong>specialization</strong>. The code below gives you a taste of each. Run it, read it, and pick the one that makes you want to keep going.",
+        "explain": "Web Dev — Flask / FastAPI\n  Build websites, REST APIs, web services.\n  Great if you want users to interact with your work.\n\nMachine Learning — scikit-learn\n  Train models that learn patterns from data.\n  Great for prediction, classification, automation.\n\nData Science — pandas + matplotlib\n  Analyze datasets, build visualizations, find insights.\n  Great for curiosity-driven, research-style work.\n\nAutomation — selenium / pyautogui\n  Automate repetitive tasks. Huge productivity gains.\n  Great for scripting your own life.\n\nGame Dev — pygame\n  Build playable games from scratch.\n  Excellent for learning loops, OOP, and state machines.",
+        "commands": [
+          {"cmd": "pip install flask",             "desc": "Web framework"},
+          {"cmd": "pip install scikit-learn",      "desc": "Machine learning"},
+          {"cmd": "pip install pandas matplotlib", "desc": "Data science stack"},
+          {"cmd": "pip install selenium",          "desc": "Browser automation"},
+          {"cmd": "pip install pygame",            "desc": "Game development"}
+        ],
+        "hint1": "There is no wrong answer. The best specialization is the one that makes you open a new file immediately after reading about it.",
+        "hint2": "# After picking your path:\n# 1. pip install the relevant library\n# 2. Google: \"getting started with [choice] python tutorial\"\n# 3. Build the smallest possible thing with it\n# 4. That's it. That's the whole strategy.",
+        "challenge": "Run the code. Read each path preview. Then add a comment at the top: # MY PATH: [your choice]. That's your commitment.",
+        "starter": "# Read each path — then commit to one at the top\n\npaths = [\n    (\"Web Dev\",          \"Flask, FastAPI, Django\"),\n    (\"Machine Learning\", \"scikit-learn, TensorFlow\"),\n    (\"Data Science\",     \"pandas, matplotlib\"),\n    (\"Automation\",       \"selenium, pyautogui\"),\n    (\"Game Dev\",         \"pygame, arcade\"),\n]\n\nprint(\"Available specializations:\")\nprint()\nfor name, tools in paths:\n    print(name)\n    print(\"  Tools:\", tools)\n    print()\n"
+      },
+      {
+        "title": "Decorators",
+        "concept": "<strong>Decorators</strong> wrap a function to add behaviour without touching the original code. They're used everywhere in web frameworks and testing tools.",
+        "explain": "A decorator is a function that takes a function:\n\n  def my_decorator(func):\n      def wrapper(*args, **kwargs):\n          print(\"before\")\n          result = func(*args, **kwargs)\n          print(\"after\")\n          return result\n      return wrapper\n\n  @my_decorator\n  def hello():\n      print(\"Hello!\")\n\n  hello()  # prints: before, Hello!, after\n\nThe @syntax is shorthand for:\n  hello = my_decorator(hello)",
+        "commands": [
+          {"cmd": "@decorator",                        "desc": "Apply decorator to the next function"},
+          {"cmd": "def wrapper(*args, **kwargs):",     "desc": "Accept any arguments"},
+          {"cmd": "return func(*args, **kwargs)",      "desc": "Call and return the original"},
+          {"cmd": "@property",                         "desc": "Built-in: method acts like attribute"},
+          {"cmd": "@staticmethod",                     "desc": "Built-in: no self parameter needed"}
+        ],
+        "hint1": "Your decorator needs to:\n1. Define an inner wrapper function\n2. Print 'Calling <function name>'\n3. Call func() and save the result\n4. Print 'Done'\n5. Return the result\n6. Return wrapper",
+        "hint2": "def log_calls(func):\n    def wrapper(*args, **kwargs):\n        print(\"Calling\", func.__name__)\n        result = func(*args, **kwargs)\n        print(\"Done\")\n        return result\n    return wrapper\n\n@log_calls\ndef greet(name):\n    return \"Hello, \" + name\n\nprint(greet(\"Alex\"))",
+        "challenge": "Write a decorator called `log_calls` that prints 'Calling functionname' before the function runs and 'Done' after. Apply it to at least two different functions.",
+        "starter": "# Write your solution here\n# Define log_calls decorator, then apply it to two functions\n\n"
+      },
+      {
+        "title": "Type Hints",
+        "concept": "<strong>Type hints</strong> document what types your functions expect and return. They don't affect how code runs, but they catch bugs in editors and with tools like mypy.",
+        "explain": "def add(a: int, b: int) -> int:\n    return a + b\n\ndef greet(name: str) -> str:\n    return \"Hello, \" + name\n\nVariable annotations:\n  count: int = 0\n  name: str\n\nCommon types:\n  int  float  str  bool  None\n  list[int]        list of ints\n  dict[str, int]   string keys, int values\n  tuple[int, str]  fixed-length tuple\n\nNullable:\n  from typing import Optional\n  def find(x: int) -> Optional[str]:",
+        "commands": [
+          {"cmd": "def f(x: int) -> str:",       "desc": "Parameter and return type hints"},
+          {"cmd": "name: str = \"Alex\"",         "desc": "Variable annotation"},
+          {"cmd": "list[int]",                   "desc": "List of integers"},
+          {"cmd": "from typing import Optional", "desc": "For values that might be None"},
+          {"cmd": "Optional[str]",               "desc": "str or None"}
+        ],
+        "hint1": "Add : type after each parameter and -> type after the closing paren:\n  def is_even(n: int) -> bool:\n  def find_item(items: list, target: str) -> Optional[int]:",
+        "hint2": "from typing import Optional\n\ndef is_even(n: int) -> bool:\n    return n % 2 == 0\n\ndef find_item(items: list, target: str) -> Optional[int]:\n    for i, item in enumerate(items):\n        if item == target:\n            return i\n    return None\n\nprint(is_even(4))\nprint(find_item([\"a\",\"b\",\"c\"], \"b\"))\nprint(find_item([\"a\",\"b\",\"c\"], \"z\"))",
+        "challenge": "Take your is_even() and find_item() functions from earlier. Add full type hints to both. Use Optional for find_item's return type.",
+        "starter": "from typing import Optional\n\n# Add type hints to these functions:\n\ndef is_even(n):\n    return n % 2 == 0\n\ndef find_item(items, target):\n    for i, item in enumerate(items):\n        if item == target:\n            return i\n    return None\n\nprint(is_even(4))\nprint(find_item([\"a\", \"b\", \"c\"], \"b\"))\n"
+      },
+      {
+        "title": "Writing Tests",
+        "concept": "<strong>Unit tests</strong> automatically verify your code works as expected. They protect against regressions — bugs that silently come back after you thought you fixed them.",
+        "explain": "import unittest\n\nclass TestMyCode(unittest.TestCase):\n    def test_something(self):\n        self.assertEqual(add(2, 3), 5)\n    def test_edge_case(self):\n        self.assertTrue(is_even(0))\n\nRules:\n  - Test class must extend unittest.TestCase\n  - Test methods must start with test_\n  - Use self.assert*() methods to check values\n\nKey assertions:\n  assertEqual(a, b)    a == b\n  assertTrue(x)        x is truthy\n  assertFalse(x)       x is falsy\n  assertRaises(Err, f) f() raises Err\n  assertIn(x, seq)     x in seq",
+        "commands": [
+          {"cmd": "self.assertEqual(a, b)",          "desc": "Pass if a equals b"},
+          {"cmd": "self.assertTrue(x)",              "desc": "Pass if x is truthy"},
+          {"cmd": "self.assertFalse(x)",             "desc": "Pass if x is falsy"},
+          {"cmd": "self.assertRaises(Err, f, arg)",  "desc": "Pass if f(arg) raises Err"},
+          {"cmd": "self.assertIn(item, sequence)",   "desc": "Pass if item is in sequence"}
+        ],
+        "hint1": "Test edge cases:\n  - Normal palindrome: \"racecar\"\n  - Not a palindrome: \"hello\"\n  - Mixed case: \"Racecar\" should still work\n  - With spaces: \"race car\"\n  - Single char: \"a\" is always a palindrome",
+        "hint2": "def is_palindrome(s):\n    cleaned = s.lower().replace(\" \", \"\")\n    return cleaned == cleaned[::-1]\n\nclass TestPalindrome(unittest.TestCase):\n    def test_basic(self):\n        self.assertTrue(is_palindrome(\"racecar\"))\n    def test_not(self):\n        self.assertFalse(is_palindrome(\"hello\"))\n    def test_case(self):\n        self.assertTrue(is_palindrome(\"Racecar\"))\n    def test_spaces(self):\n        self.assertTrue(is_palindrome(\"race car\"))",
+        "challenge": "Write is_palindrome(s) and at least 5 tests for it covering: normal, not palindrome, uppercase, spaces, empty string.",
+        "starter": "import unittest\n\n# 1. Write is_palindrome(s) here:\n\n\n# 2. Write your test class below:\nclass TestPalindrome(unittest.TestCase):\n    pass  # replace with your test methods\n\n\n# Run the tests:\nloader = unittest.TestLoader()\nsuite = loader.loadTestsFromTestCase(TestPalindrome)\nrunner = unittest.TextTestRunner(verbosity=2)\nrunner.run(suite)\n"
+      }
+    ]
+  },
+  {
+    "title": "Stage 5 — Best Practices",
+    "lessons": [
+      {
+        "title": "Git Basics",
+        "concept": "<strong>Git</strong> tracks every change to your code. You can travel back to any past version, work on features without breaking things, and collaborate with others.",
+        "explain": "Core workflow:\n\n  git init                 start tracking a folder\n  git add .                stage all changed files\n  git commit -m \"msg\"      save a named snapshot\n  git log --oneline        see history\n  git checkout -b feature  create + switch branch\n  git merge feature        merge branch back\n  git push origin main     upload to GitHub\n\nGolden rule: commit early, commit often.\nEach commit should do ONE thing and the message should say what.",
+        "commands": [
+          {"cmd": "git init",                   "desc": "Initialize git in this folder"},
+          {"cmd": "git add .",                  "desc": "Stage all changes"},
+          {"cmd": "git commit -m \"message\"",   "desc": "Save a snapshot"},
+          {"cmd": "git status",                 "desc": "See what has changed"},
+          {"cmd": "git log --oneline",          "desc": "Compact commit history"},
+          {"cmd": "git checkout -b branch-name","desc": "Create and switch to new branch"}
+        ],
+        "hint1": "Good commit messages are short and specific:\n  'Add user login endpoint'\n  'Fix: off-by-one error in pagination'\n  'Refactor: extract email validator'\n\nBad:\n  'stuff'\n  'fix'\n  'wip'",
+        "hint2": "# Run these in your terminal, not here:\n# git init my-project\n# cd my-project\n# echo \"print('hello')\" > main.py\n# git add .\n# git commit -m \"Initial commit: add main.py\"\n# git checkout -b feature-greet\n# echo \"print('hi')\" >> main.py\n# git add . && git commit -m \"Add greeting\"\n# git checkout main\n# git merge feature-greet",
+        "challenge": "In your terminal: create a repo, make a commit, create a branch, add a change, commit it, then merge back to main. The Python below simulates the concepts.",
+        "starter": "# Git is a terminal tool. Here's a Python simulation of the concepts.\n# Run these real commands in your terminal after reading this.\n\nhistory = []\ncurrent_branch = \"main\"\n\ndef commit(msg, files):\n    history.append({\"branch\": current_branch, \"msg\": msg, \"files\": files})\n    print(\"[\" + current_branch + \"] committed: \" + msg)\n\ndef log():\n    for i, c in enumerate(reversed(history), 1):\n        print(str(i) + \" | \" + c[\"branch\"] + \" | \" + c[\"msg\"])\n\n# Simulate a workflow\ncommit(\"Initial commit\", [\"main.py\"])\ncommit(\"Add greet function\", [\"main.py\"])\ncommit(\"Fix: handle empty name\", [\"main.py\"])\n\nprint(\"\\n--- Git log ---\")\nlog()\n"
+      },
+      {
+        "title": "Debugging",
+        "concept": "<strong>Debugging</strong> is the skill of finding and fixing bugs. It is as important as writing code. Every developer debugs constantly.",
+        "explain": "Tools:\n\n  print(f\"{var=}\")   print name AND value (Python 3.8+)\n  breakpoint()       drop into interactive pdb debugger\n  logging module     structured, level-based output\n  IDE debugger       set breakpoints, step through code\n\nBug types:\n  SyntaxError   code won't even start\n  NameError     used a variable before defining it\n  TypeError     wrong type passed to a function\n  IndexError    accessed list index that doesn't exist\n  Logic bug     code runs but gives wrong answer — hardest\n\nDebugging strategy:\n  1. Read the full error message + line number\n  2. Add print() before and after the broken line\n  3. Narrow it down until you find the wrong value",
+        "commands": [
+          {"cmd": "print(f\"{var=}\")",         "desc": "Prints: var=value — name and value together"},
+          {"cmd": "breakpoint()",              "desc": "Drop into pdb interactive debugger"},
+          {"cmd": "import logging",            "desc": "Module for structured logging"},
+          {"cmd": "logging.debug(\"msg\")",    "desc": "Log at debug level"},
+          {"cmd": "assert cond, \"message\"",  "desc": "Crash with message if cond is False"}
+        ],
+        "hint1": "There are 3 bugs in the code:\n1. average() has an issue when the list is empty\n2. There's an off-by-one or logic error somewhere\n3. A condition is wrong in one of the grade boundaries\nAdd print() calls to trace the values.",
+        "hint2": "# Bug 1: ZeroDivisionError on empty list\n# Fix: check len before dividing\nif len(numbers) == 0:\n    return 0\n\n# Bug 2: grade() boundary issue\n# 'C' should be >= 70, not > 70 for scores exactly 70\n\n# Bug 3: check your comparisons carefully with == vs >=",
+        "challenge": "The code below has 3 bugs. Use print() and reading carefully to find and fix all 3 without looking at the hint first.",
+        "starter": "# DEBUGGING CHALLENGE: find the 3 bugs\n\ndef average(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total / len(numbers)  # bug 1 lurks here\n\ndef grade(score):\n    if score >= 90:\n        return \"A\"\n    elif score > 80:   # bug 2: should be >=\n        return \"B\"\n    elif score > 70:   # bug 3: should be >=\n        return \"C\"\n    elif score >= 60:\n        return \"D\"\n    else:\n        return \"F\"\n\nscores = [85, 92, 80, 70, 55]\nfor s in scores:\n    print(s, \"->\", grade(s))\n\nprint(\"Average:\", average(scores))\nprint(\"Empty list:\", average([]))  # will this crash?\n"
+      },
+      {
+        "title": "Project Structure",
+        "concept": "Real projects split code across multiple files organized into packages. Good structure makes code easy to navigate and scale.",
+        "explain": "A Python package = folder with __init__.py\n\nTypical layout:\n  my_project/\n    main.py              entry point\n    requirements.txt     list of dependencies\n    README.md            how to use it\n    src/\n      __init__.py\n      models.py          data classes\n      utils.py           helper functions\n      config.py          settings and constants\n\nDependency management:\n  pip freeze > requirements.txt   save all packages\n  pip install -r requirements.txt install from file\n\nGuard pattern (every runnable file):\n  if __name__ == \"__main__\":\n      main()",
+        "commands": [
+          {"cmd": "from src.utils import helper",    "desc": "Import from a package"},
+          {"cmd": "pip freeze > requirements.txt",   "desc": "Save dependencies"},
+          {"cmd": "pip install -r requirements.txt", "desc": "Install from requirements file"},
+          {"cmd": "if __name__ == \"__main__\":",     "desc": "Only run when executed directly"},
+          {"cmd": "python -m pytest",               "desc": "Run all tests from project root"}
+        ],
+        "hint1": "Start with the simplest structure:\n  main.py           - just the entry point\n  models.py         - Task class\n  storage.py        - save/load functions\n  manager.py        - TaskManager class\nAdd __init__.py to any folder you want to import from.",
+        "hint2": "# tasks/models.py\nclass Task:\n    def __init__(self, title: str):\n        self.title = title\n        self.done = False\n    def complete(self): self.done = True\n\n# tasks/manager.py\nfrom tasks.models import Task\nclass TaskManager:\n    def __init__(self): self.tasks = []\n    def add(self, title): self.tasks.append(Task(title))",
+        "challenge": "Design the file/folder structure for a task manager CLI app. In the code editor, write it all as comments — what each file contains and why.",
+        "starter": "# DESIGN CHALLENGE: write your project structure as comments\n# There's no right answer — think through what makes sense\n\n# my_task_app/\n#   main.py           -> ???\n#   requirements.txt  -> ???\n#   src/\n#     __init__.py\n#     ???.py           -> ???\n#     ???.py           -> ???\n\n# Then answer:\n# Q: Which file runs when the user starts the app?\n# Q: Where does the Task class live?\n# Q: Where do you put the save/load to file logic?\n# Q: What goes in config.py?\n"
+      }
+    ]
+  },
+  {
+    "title": "Stage 6 — Real World",
+    "lessons": [
+      {
+        "title": "Build Something Real",
+        "concept": "You have the skills. The only thing left is to build something that matters to you. No tutorial tells you what to build. That part is yours.",
+        "explain": "Project ideas to start today:\n\n  Number guessing game    loops, random, input()\n  CLI task manager        lists, file I/O, OOP\n  Weather app             requests, API, JSON\n  Flashcard study tool    dicts, shuffle, scoring\n  Expense tracker         lists, dicts, file save\n  Password generator      random, string, args\n  Web scraper             requests, parsing data\n  Flask URL shortener     web routes, database\n\nThe formula that actually works:\n  1. Pick the smallest version imaginable\n  2. Build until it works (ugly is fine)\n  3. Add one feature\n  4. Repeat step 2",
+        "commands": [
+          {"cmd": "pip install flask",      "desc": "Web app framework"},
+          {"cmd": "pip install click",      "desc": "Professional CLI apps"},
+          {"cmd": "pip install rich",       "desc": "Beautiful terminal output"},
+          {"cmd": "pip install requests",   "desc": "HTTP / API calls"},
+          {"cmd": "pip install pytest",     "desc": "Testing framework"}
+        ],
+        "hint1": "Your number guessing game needs:\n  random.randint(1, 100)  to pick the secret\n  input(\"Your guess: \")   to get a guess\n  int() to convert it\n  A loop that ends when correct or guesses run out\n  An if/elif to say too high / too low",
+        "hint2": "import random\nsecret = random.randint(1, 100)\nguesses = 0\nmax_g = 7\nwhile guesses < max_g:\n    guess = int(input(\"Guess (\" + str(max_g - guesses) + \" left): \"))\n    guesses += 1\n    if guess == secret:\n        print(\"Correct! Took\", guesses, \"guesses\")\n        break\n    elif guess < secret:\n        print(\"Too low\")\n    else:\n        print(\"Too high\")\nelse:\n    print(\"Out of guesses. It was\", secret)",
+        "challenge": "Build a complete number guessing game from scratch. Computer picks 1-100, player gets 7 guesses, each guess gets 'too high' or 'too low'. Use input() in your terminal.",
+        "starter": "# Build the guessing game from scratch here.\n# Skulpt doesn't support input() — write it then run in your terminal.\n# For now, test the logic with hardcoded guesses:\n\nimport random\n\n# Write your game here:\n"
+      },
+      {
+        "title": "Environment & Secrets",
+        "concept": "API keys, passwords, and database URLs must <strong>never</strong> be in your code. Environment variables are the standard way to handle secrets.",
+        "explain": "import os\n\nRead an env var:\n  key = os.environ.get(\"API_KEY\")\n  key = os.getenv(\"API_KEY\", \"default\")\n\nThe .env pattern (install python-dotenv):\n  # .env file — NEVER commit this!\n  API_KEY=sk-abc123\n  DATABASE_URL=postgresql://localhost/mydb\n\n  # In Python:\n  from dotenv import load_dotenv\n  load_dotenv()\n  key = os.getenv(\"API_KEY\")\n\nAlways add .env to .gitignore.\nGitHub scans repos for leaked API keys.",
+        "commands": [
+          {"cmd": "os.environ.get(\"KEY\")",         "desc": "Get env var or None"},
+          {"cmd": "os.getenv(\"KEY\", \"default\")",  "desc": "Get env var with fallback"},
+          {"cmd": "os.environ[\"KEY\"] = \"val\"",   "desc": "Set in current process"},
+          {"cmd": "from dotenv import load_dotenv","desc": "Load from .env file"},
+          {"cmd": "load_dotenv()",                 "desc": "Parse and inject .env file"}
+        ],
+        "hint1": "Build a list of missing keys:\n  missing = [k for k in REQUIRED if not os.environ.get(k)]\nIf missing is not empty, raise EnvironmentError with a message that lists what's missing.",
+        "hint2": "import os\nREQUIRED = [\"APP_NAME\", \"API_KEY\"]\nmissing = [k for k in REQUIRED if not os.environ.get(k)]\nif missing:\n    raise EnvironmentError(\n        \"Missing env vars: \" + \", \".join(missing)\n    )",
+        "challenge": "Write a Config class that reads from environment variables and raises a clear error listing any missing required variables.",
+        "starter": "import os\n\n# Set some test values:\nos.environ[\"APP_NAME\"] = \"MyApp\"\n# API_KEY is intentionally missing\n\n# Write your Config class here:\n# - REQUIRED list with APP_NAME and API_KEY\n# - __init__ checks for missing vars\n# - Raises EnvironmentError with helpful message if any missing\n\n"
+      },
+      {
+        "title": "What's Next",
+        "concept": "The roadmap ends here. Your journey doesn't. The best Python developers never stopped being beginners — they just kept building.",
+        "explain": "What separates developers from people who know Python:\n\n  Developers finish things.\n  Developers share their work.\n  Developers read other people's code.\n  Developers get comfortable being confused.\n\nNext steps that actually work:\n  1. Pick ONE project, finish it, put it on GitHub\n  2. Read the source of a library you already use\n  3. Find one open source project and read its issues\n  4. Try to fix one (even tiny) bug or doc issue\n  5. Repeat\n\nResources worth your time:\n  realpython.com       practical, well-written guides\n  docs.python.org      official reference, surprisingly readable\n  exercism.io          challenges with real code review\n  github.com/explore   find projects in your interest area",
+        "commands": [
+          {"cmd": "python -m venv .venv",             "desc": "Create a virtual environment"},
+          {"cmd": "source .venv/bin/activate",        "desc": "Activate (Mac/Linux)"},
+          {"cmd": ".venv\\Scripts\\activate",         "desc": "Activate (Windows)"},
+          {"cmd": "pip install -r requirements.txt",  "desc": "Install project dependencies"},
+          {"cmd": "git push origin main",             "desc": "Upload your work to GitHub"}
+        ],
+        "hint1": "The most common failure mode: starting 10 projects and finishing zero.\nPick one thing. Finish it. Ship it. Everything else follows from that habit.",
+        "hint2": "# Projects that teach the most:\n# 1. Something you would personally use every day\n# 2. Something a friend would actually want\n# 3. A clone of a simple app you love (simpler than you think)\n#\n# Avoid:\n# Building a framework instead of using one\n# Redesigning the project before it works\n# Waiting until you 'know enough'",
+        "challenge": "Run this code. Then open a new file on your computer right now and start one project from the ideas list. Not tomorrow. Now.",
+        "starter": "import random\n\nquotes = [\n    \"The best time to start was yesterday. Second best: now.\",\n    \"Every expert was a beginner who refused to quit.\",\n    \"Working code beats perfect plans.\",\n    \"Pick a project. Finish it. Ship it. Repeat.\",\n    \"You know enough Python to be dangerous. Go be dangerous.\",\n    \"Reading about swimming and swimming are different things.\"\n]\n\nprint(\"=\" * 52)\nprint(\"  STAGE 6 COMPLETE  —  PYTHON ROADMAP DONE\")\nprint(\"=\" * 52)\nprint()\nprint(random.choice(quotes))\nprint()\nprint(\"Now close this and go build something.\")\n"
+      }
+    ]
+  }
+]</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/0.10.0/skulpt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/0.10.0/skulpt-stdlib.js"></script>
+<script>
+var STAGES = null;
+var curStage = 0;
+var curLesson = 0;
+// track which hints have been revealed per lesson (reset on lesson change)
+var hintsOpen = {};
+
+document.addEventListener('DOMContentLoaded', function () {
+  STAGES = JSON.parse(document.getElementById('lesson-data').textContent);
+
+  document.getElementById('roadmap-view').addEventListener('click', function (e) {
+    var card = e.target.closest('.card[data-stage]');
+    if (card) openIDE(parseInt(card.dataset.stage, 10));
+  });
+
+  document.getElementById('back-btn').addEventListener('click', closeIDE);
+  document.getElementById('prev-btn').addEventListener('click', prevLesson);
+  document.getElementById('next-btn').addEventListener('click', nextLesson);
+  document.getElementById('run-btn').addEventListener('click', runCode);
+  document.getElementById('clear-btn').addEventListener('click', clearOutput);
+
+  document.getElementById('code-editor').addEventListener('input', updateLineNums);
+  document.getElementById('code-editor').addEventListener('keydown', handleTab);
+
+  // Hint delegation — reveals content lazily on first click
+  document.getElementById('lesson-content').addEventListener('click', function (e) {
+    var btn = e.target.closest('.hint-btn');
+    if (!btn) return;
+    var contentId = btn.dataset.target;
+    var content = document.getElementById(contentId);
+    if (!content) return;
+    var isOpen = content.classList.toggle('open');
+    btn.textContent = btn.dataset.openLabel && btn.dataset.closeLabel
+      ? (isOpen ? btn.dataset.closeLabel : btn.dataset.openLabel)
+      : btn.textContent;
+    // swap labels
+    var tmp = btn.dataset.openLabel;
+    btn.dataset.openLabel = btn.dataset.closeLabel;
+    btn.dataset.closeLabel = tmp;
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      if (document.getElementById('ide-view').classList.contains('active')) {
+        e.preventDefault(); runCode();
+      }
+    }
+  });
+});
+
+function openIDE(idx) {
+  curStage = idx; curLesson = 0; hintsOpen = {};
+  document.getElementById('roadmap-view').style.display = 'none';
+  document.getElementById('ide-view').classList.add('active');
+  renderIDE();
+}
+
+function closeIDE() {
+  document.getElementById('roadmap-view').style.display = 'block';
+  document.getElementById('ide-view').classList.remove('active');
+}
+
+function prevLesson() { if (curLesson > 0) { curLesson--; hintsOpen = {}; renderIDE(); } }
+function nextLesson() {
+  var s = STAGES[curStage];
+  if (curLesson < s.lessons.length - 1) { curLesson++; hintsOpen = {}; renderIDE(); }
+  else closeIDE();
+}
+
+function renderIDE() {
+  var stage = STAGES[curStage];
+  var lesson = stage.lessons[curLesson];
+
+  document.getElementById('ide-title').textContent = stage.title;
+  document.getElementById('ide-badge').textContent = 'Lesson ' + (curLesson+1) + ' / ' + stage.lessons.length;
+  document.getElementById('lesson-num').textContent = 'LESSON ' + (curLesson < 9 ? '0' : '') + (curLesson+1);
+  document.getElementById('lesson-title-el').textContent = lesson.title;
+
+  // nav dots
+  var nav = document.getElementById('lesson-nav');
+  nav.innerHTML = '';
+  stage.lessons.forEach(function(_, i) {
+    var d = document.createElement('div');
+    d.className = 'ldot' + (i===curLesson?' active':i<curLesson?' done':'');
+    d.addEventListener('click', (function(idx){ return function(){ curLesson=idx; hintsOpen={}; renderIDE(); }; })(i));
+    nav.appendChild(d);
+  });
+
+  document.getElementById('lesson-content').innerHTML = buildPanel(lesson);
+  document.getElementById('code-editor').value = lesson.starter;
+  updateLineNums();
+  clearOutput();
+
+  document.getElementById('prev-btn').disabled = curLesson === 0;
+  document.getElementById('next-btn').textContent =
+    curLesson === stage.lessons.length - 1 ? 'finish \u2713' : 'next \u2192';
+}
+
+function buildPanel(lesson) {
+  // Commands HTML
+  var cmdsHTML = lesson.commands.map(function(c) {
+    return '<div class="cmd-row"><span class="cmd-code">' + esc(c.cmd) + '</span><span class="cmd-desc">' + esc(c.desc) + '</span></div>';
+  }).join('');
+
+  return (
+    '<div class="ls"><h4>Concept</h4><p>' + lesson.concept + '</p></div>' +
+    '<div class="ls"><h4>How It Works</h4><div class="explain-block">' + esc(lesson.explain) + '</div></div>' +
+    '<div class="ls"><h4>Key Commands</h4>' + cmdsHTML + '</div>' +
+    '<div class="cbox">' +
+      '<div class="cbox-label">CHALLENGE</div>' +
+      '<p class="cbox-text">' + esc(lesson.challenge) + '</p>' +
+      '<button class="hint-btn" data-target="h1box" data-open-label="\uD83D\uDCA1 Hide hint" data-close-label="\uD83D\uDCA1 Show hint">\uD83D\uDCA1 Show hint</button>' +
+      '<div class="hint-content" id="h1box">' + esc(lesson.hint1) + '</div>' +
+      '<button class="hint-btn" data-target="h2box" data-open-label="\uD83D\uDD11 Hide code hint" data-close-label="\uD83D\uDD11 Show code hint" style="margin-top:6px">\uD83D\uDD11 Show code hint</button>' +
+      '<div class="hint-content" id="h2box">' + esc(lesson.hint2) + '</div>' +
+    '</div>'
+  );
+}
+
+// Editor
+function updateLineNums() {
+  var lines = document.getElementById('code-editor').value.split('\n').length;
+  var h = '';
+  for (var i = 1; i <= lines; i++) h += '<span>' + i + '</span>';
+  document.getElementById('line-nums').innerHTML = h;
+}
+
+function handleTab(e) {
+  if (e.key !== 'Tab') return;
+  e.preventDefault();
+  var el = e.target, s = el.selectionStart;
+  el.value = el.value.substring(0, s) + '    ' + el.value.substring(el.selectionEnd);
+  el.selectionStart = el.selectionEnd = s + 4;
+  updateLineNums();
+}
+
+// Runner
+function runCode() {
+  var code = document.getElementById('code-editor').value;
+  var out = document.getElementById('output-area');
+  out.innerHTML = '';
+  var txt = '';
+
+  Sk.configure({
+    output: function(t) {
+      txt += t;
+      out.innerHTML = '<span>' + esc(txt) + '</span>';
+      out.scrollTop = out.scrollHeight;
+    },
+    read: function(x) {
+      if (!Sk.builtinFiles || !Sk.builtinFiles['files'][x]) throw "File not found: '" + x + "'";
+      return Sk.builtinFiles['files'][x];
+    },
+    __future__: Sk.python3
+  });
+
+  Sk.misceval.asyncToPromise(function() {
+    return Sk.importMainWithBody('<stdin>', false, code, true);
+  }).then(function() {
+    if (!txt) out.innerHTML = '<span class="out-info">// ran with no output</span>';
+  }).catch(function(err) {
+    out.innerHTML += '<span class="out-err">' + esc(err.toString()) + '</span>';
+  });
+}
+
+function clearOutput() {
+  document.getElementById('output-area').innerHTML = '<span class="out-info">// Ctrl+Enter or click Run to execute</span>';
+}
+
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+</script>
+</body>
+</html>
